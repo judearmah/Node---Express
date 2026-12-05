@@ -1,0 +1,20 @@
+import express from 'express'
+import cors from 'cors'
+import notesRouter from './routes/notes.js'
+import { logger } from './middleware/logger.js'
+import { requestCounter, getStats } from './middleware/requestCounter.js'
+import { notFound, errorHandler } from './middleware/errorHandlers.js'
+
+const app = express()
+const PORT = process.env.PORT || 4000
+
+app.use(cors(), logger, requestCounter, express.json())
+
+app.get('/stats', getStats)
+app.use('/notes', notesRouter)
+
+app.use(notFound, errorHandler)
+
+app.listen(PORT, () => {
+  console.log(`notes-api running on http://localhost:${PORT}`)
+})
